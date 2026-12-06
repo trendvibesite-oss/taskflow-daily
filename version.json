@@ -1,0 +1,13 @@
+{
+  "name": "TaskFlow Daily",
+  "version": "1.0.0",
+  "buildNumber": 1,
+  "releasedAt": "2026-12-06",
+  "changelog": [
+    "Initial release of TaskFlow Daily offline task manager",
+    "Create Task, Under Process, and Finish workflow tabs",
+    "Date-wise task storage with date picker, history overview, and carry-forward",
+    "Offline PWA Desktop App installation + downloadable standalone offline HTML",
+    "Built-in Update center to pull new features without losing your tasks"
+  ]
+}

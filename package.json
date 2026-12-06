@@ -1,0 +1,19 @@
+{
+  "name": "taskflow-daily",
+  "version": "1.0.0",
+  "description": "Offline-first daily task management tool with date-wise storage and live feature updates",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node build-offline.js --build",
+    "build-offline": "node build-offline.js --write",
+    "test": "node tests/test-app.js"
+  },
+  "keywords": [
+    "task-manager",
+    "offline",
+    "pwa",
+    "daily-planner"
+  ],
+  "license": "MIT"
+}

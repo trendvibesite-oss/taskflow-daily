@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563eb" />
+  <title>TaskFlow Daily</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- APP_ROOT_START -->
+  <div id="app-root">
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-group">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title-row">
+              <h1>TaskFlow Daily</h1>
+              <span id="version-badge" class="badge badge-version">v1.0.0</span>
+            </div>
+            <div class="brand-sub-row">
+              <span id="offline-status-pill" class="status-pill status-neutral">Checking offline cache...</span>
+            </div>
+          </div>
+        </div>
+
+        <nav class="topbar-actions" aria-label="App actions">
+          <button type="button" id="history-btn" class="btn btn-ghost" title="View all stored dates">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            <span>All Dates</span>
+          </button>
+
+          <button type="button" id="offline-modal-btn" class="btn btn-ghost" title="Install offline app or download backup">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Offline App</span>
+          </button>
+
+          <button type="button" id="update-modal-btn" class="btn btn-outline-accent" title="Check and apply app updates">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+            <span>Update</span>
+            <span id="update-dot" class="notify-dot hidden" aria-label="Update available"></span>
+          </button>
+
+          <button type="button" id="theme-toggle-btn" class="btn btn-icon" title="Toggle light or dark theme" aria-label="Toggle theme">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </button>
+        </nav>
+      </header>
+
+      <section class="date-toolbar card" aria-label="Date navigation and filter">
+        <div class="date-nav-group">
+          <button type="button" id="prev-date-btn" class="btn btn-icon" title="Previous Day (Alt+Left)" aria-label="Previous day">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+
+          <div class="date-picker-wrap">
+            <input type="date" id="date-picker" class="date-input" aria-label="Select date" />
+            <span id="date-friendly-label" class="date-friendly">Today</span>
+          </div>
+
+          <button type="button" id="next-date-btn" class="btn btn-icon" title="Next Day (Alt+Right)" aria-label="Next day">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+
+          <button type="button" id="today-btn" class="btn btn-sm btn-secondary">Today</button>
+        </div>
+
+        <div class="filter-group">
+          <div class="search-box">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="search" id="search-input" placeholder="Filter tasks for this date..." aria-label="Filter tasks" />
+          </div>
+          <select id="priority-filter" class="select-input" aria-label="Filter by priority">
+            <option value="all">All Priorities</option>
+            <option value="high">High Priority</option>
+            <option value="medium">Medium Priority</option>
+            <option value="low">Low Priority</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="stats-bar" aria-label="Daily progress summary">
+        <div class="stats-pills">
+          <div class="stat-item">
+            <span class="stat-label">Total</span>
+            <strong id="stat-total" class="stat-val">0</strong>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Create Task</span>
+            <strong id="stat-created" class="stat-val text-blue">0</strong>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Under Process</span>
+            <strong id="stat-process" class="stat-val text-amber">0</strong>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Finish</span>
+            <strong id="stat-finish" class="stat-val text-green">0</strong>
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+          </div>
+          <span id="stat-percent" class="progress-text">0% done</span>
+        </div>
+      </section>
+
+      <div id="carry-forward-banner" class="carry-banner hidden" role="status">
+        <div class="carry-banner-info">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          <span id="carry-forward-text">You have unfinished tasks from previous dates.</span>
+        </div>
+        <div class="carry-banner-actions">
+          <button type="button" id="carry-forward-open-btn" class="btn btn-sm btn-primary">Review &amp; Move to Today</button>
+          <button type="button" id="carry-forward-dismiss-btn" class="btn btn-sm btn-ghost">Dismiss</button>
+        </div>
+      </div>
+
+      <main class="workspace-card card">
+        <div class="tabs-header" role="tablist" aria-label="Task stages">
+          <button type="button" role="tab" id="tab-btn-created" class="tab-btn active" data-tab="created" aria-selected="true" aria-controls="panel-created">
+            <span class="tab-dot dot-blue"></span>
+            <span>Create Task</span>
+            <span id="count-created" class="tab-count">0</span>
+          </button>
+
+          <button type="button" role="tab" id="tab-btn-in_progress" class="tab-btn" data-tab="in_progress" aria-selected="false" aria-controls="panel-in_progress">
+            <span class="tab-dot dot-amber"></span>
+            <span>Under Process</span>
+            <span id="count-in_progress" class="tab-count">0</span>
+          </button>
+
+          <button type="button" role="tab" id="tab-btn-finished" class="tab-btn" data-tab="finished" aria-selected="false" aria-controls="panel-finished">
+            <span class="tab-dot dot-green"></span>
+            <span>Finish</span>
+            <span id="count-finished" class="tab-count">0</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: CREATE TASK -->
+        <section id="panel-created" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-created">
+          <form id="create-task-form" class="create-form">
+            <div class="create-main-row">
+              <input
+                type="text"
+                id="task-title-input"
+                class="input-lg"
+                placeholder="Write a new task for this date and press Enter..."
+                maxlength="240"
+                required
+                autocomplete="off"
+              />
+              <button type="submit" id="add-task-submit-btn" class="btn btn-primary btn-lg">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <span>Add Task</span>
+              </button>
+            </div>
+            <div class="create-meta-row">
+              <label class="inline-field">
+                <span>Priority</span>
+                <select id="task-priority-input" class="select-input select-sm">
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                  <option value="low">Low</option>
+                </select>
+              </label>
+              <label class="inline-field">
+                <span>Tag</span>
+                <input type="text" id="task-tag-input" class="input-sm" placeholder="Work, Personal..." maxlength="32" list="tag-suggestions" />
+                <datalist id="tag-suggestions">
+                  <option value="Work"></option>
+                  <option value="Personal"></option>
+                  <option value="Urgent"></option>
+                  <option value="Follow-up"></option>
+                  <option value="Learning"></option>
+                </datalist>
+              </label>
+              <label class="inline-field inline-field-grow">
+                <span>Notes</span>
+                <input type="text" id="task-notes-input" class="input-sm" placeholder="Optional details..." maxlength="500" />
+              </label>
+            </div>
+          </form>
+
+          <div id="list-created" class="task-list"></div>
+        </section>
+
+        <!-- TAB 2: UNDER PROCESS -->
+        <section id="panel-in_progress" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-in_progress">
+          <div class="panel-subheader">
+            <p class="panel-hint">Tasks actively being worked on for this date. Move to <strong>Finish</strong> when done.</p>
+            <button type="button" id="quick-add-process-btn" class="btn btn-sm btn-secondary">+ Create New Task</button>
+          </div>
+          <div id="list-in_progress" class="task-list"></div>
+        </section>
+
+        <!-- TAB 3: FINISH -->
+        <section id="panel-finished" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-finished">
+          <div class="panel-subheader">
+            <p class="panel-hint">Completed tasks stored safely under this date.</p>
+            <div class="panel-subheader-actions">
+              <button type="button" id="export-day-csv-btn" class="btn btn-sm btn-secondary">Export Date CSV</button>
+              <button type="button" id="clear-finished-btn" class="btn btn-sm btn-danger-ghost">Clear Finished</button>
+            </div>
+          </div>
+          <div id="list-finished" class="task-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- EDIT TASK MODAL -->
+    <div id="edit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="edit-modal-title">Edit Task</h2>
+          <button type="button" class="btn btn-icon modal-close" data-close-modal="edit-modal" aria-label="Close">✕</button>
+        </div>
+        <form id="edit-task-form" class="modal-body form-stack">
+          <input type="hidden" id="edit-id" />
+          <label class="field-group">
+            <span>Task Title</span>
+            <input type="text" id="edit-title" class="input-md" required maxlength="240" />
+          </label>
+          <div class="field-grid-2">
+            <label class="field-group">
+              <span>Date</span>
+              <input type="date" id="edit-date" class="input-md" required />
+            </label>
+            <label class="field-group">
+              <span>Stage</span>
+              <select id="edit-status" class="input-md">
+                <option value="created">Create Task</option>
+                <option value="in_progress">Under Process</option>
+                <option value="finished">Finish</option>
+              </select>
+            </label>
+          </div>
+          <div class="field-grid-2">
+            <label class="field-group">
+              <span>Priority</span>
+              <select id="edit-priority" class="input-md">
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </label>
+            <label class="field-group">
+              <span>Tag</span>
+              <input type="text" id="edit-tag" class="input-md" maxlength="32" placeholder="Optional tag" />
+            </label>
+          </div>
+          <label class="field-group">
+            <span>Notes</span>
+            <textarea id="edit-notes" class="input-md" rows="3" maxlength="1000" placeholder="Optional task notes..."></textarea>
+          </label>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-ghost modal-close" data-close-modal="edit-modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ALL DATES / HISTORY MODAL -->
+    <div id="history-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
+      <div class="modal-card modal-lg">
+        <div class="modal-header">
+          <h2 id="history-modal-title">Date-Wise Task History</h2>
+          <button type="button" class="btn btn-icon modal-close" data-close-modal="history-modal" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="history-search-row">
+            <input type="search" id="history-search-input" class="input-md" placeholder="Search tasks across ALL dates..." />
+          </div>
+          <div id="history-global-results" class="history-results hidden"></div>
+          <div id="history-list" class="history-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OFFLINE APP & BACKUP MODAL -->
+    <div id="offline-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="offline-modal-title">
+      <div class="modal-card modal-lg">
+        <div class="modal-header">
+          <h2 id="offline-modal-title">Offline App &amp; Data Backup</h2>
+          <button type="button" class="btn btn-icon modal-close" data-close-modal="offline-modal" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body stack-lg">
+          <div class="info-box">
+            <div class="info-box-head">
+              <h3>1. Install as Windows Desktop App (Recommended)</h3>
+              <span id="pwa-install-status" class="badge">Checking...</span>
+            </div>
+            <p class="muted">
+              Installing TaskFlow Daily as a Desktop App saves all files offline on your laptop. It opens in its own window without internet or the host server running, and supports 1-click feature updates via the <strong>Update</strong> button.
+            </p>
+            <div class="btn-row">
+              <button type="button" id="pwa-install-btn" class="btn btn-primary">Install Offline Desktop App</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <div class="info-box-head">
+              <h3>2. Download Standalone Offline File (.html)</h3>
+              <span class="badge">Portable</span>
+            </div>
+            <p class="muted">
+              Download a single self-contained HTML file (<code>TaskFlow-Offline.html</code>) to run offline anywhere on your laptop. It also includes the <strong>Update</strong> button to pull new features when connected to your host.
+            </p>
+            <div class="btn-row">
+              <button type="button" id="download-offline-html-btn" class="btn btn-secondary">Download TaskFlow-Offline.html</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <div class="info-box-head">
+              <h3>3. Date-Wise Data Export, Import &amp; Host Sync</h3>
+            </div>
+            <p class="muted">
+              Your tasks are automatically stored offline inside your laptop browser (IndexedDB). Export backups anytime or sync a copy with your local host folder.
+            </p>
+            <div class="btn-row wrap">
+              <button type="button" id="export-json-btn" class="btn btn-secondary">Export All Dates (.json)</button>
+              <button type="button" id="export-csv-btn" class="btn btn-secondary">Export All Dates (.csv)</button>
+              <label class="btn btn-secondary file-btn">
+                <span>Import Backup (.json)</span>
+                <input type="file" id="import-json-input" accept=".json,application/json" hidden />
+              </label>
+              <select id="import-mode-select" class="select-input select-sm" title="Import mode">
+                <option value="merge">Merge with existing</option>
+                <option value="replace">Replace all data</option>
+              </select>
+            </div>
+            <div class="btn-row wrap mt-sm">
+              <button type="button" id="host-backup-save-btn" class="btn btn-sm btn-ghost">Save Backup to Host Folder</button>
+              <button type="button" id="host-backup-load-btn" class="btn btn-sm btn-ghost">Restore from Host Folder</button>
+              <span id="host-backup-status" class="muted text-xs"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UPDATE APP MODAL -->
+    <div id="update-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="update-modal-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="update-modal-title">App Update Center</h2>
+          <button type="button" class="btn btn-icon modal-close" data-close-modal="update-modal" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body stack-md">
+          <div class="version-summary-grid">
+            <div>
+              <span class="text-xs muted">Installed Version</span>
+              <div id="update-current-version" class="font-bold">v1.0.0</div>
+            </div>
+            <div>
+              <span class="text-xs muted">App Mode</span>
+              <div id="update-mode-label" class="font-bold">Hosted / Offline PWA</div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span>Update Host URL (where new changes are published)</span>
+            <div class="btn-row">
+              <input type="url" id="update-host-url" class="input-md flex-1" placeholder="http://localhost:4173" />
+              <button type="button" id="update-save-url-btn" class="btn btn-secondary btn-sm">Save URL</button>
+            </div>
+          </div>
+
+          <div id="update-status-box" class="update-status-box">
+            Click <strong>Check for Updates</strong> to look for new features.
+          </div>
+
+          <div id="update-changelog-box" class="changelog-box hidden">
+            <strong>What's New:</strong>
+            <ul id="update-changelog-list"></ul>
+          </div>
+
+          <div class="btn-row wrap">
+            <button type="button" id="update-check-btn" class="btn btn-secondary">Check for Updates</button>
+            <button type="button" id="update-apply-btn" class="btn btn-primary hidden">Update Features Now</button>
+          </div>
+
+          <details class="manual-update-details">
+            <summary>Manual Offline Update Package (.json)</summary>
+            <p class="muted text-xs mt-xs">
+              If this offline app cannot reach the host directly, download an update bundle from the host and load it here — all saved tasks stay intact.
+            </p>
+            <div class="btn-row wrap mt-xs">
+              <button type="button" id="update-download-pkg-btn" class="btn btn-sm btn-ghost">Download Update Package</button>
+              <label class="btn btn-sm btn-secondary file-btn">
+                <span>Apply Update File (.json)</span>
+                <input type="file" id="update-file-input" accept=".json,application/json" hidden />
+              </label>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARRY FORWARD MODAL -->
+    <div id="carry-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="carry-modal-title">
+      <div class="modal-card modal-lg">
+        <div class="modal-header">
+          <h2 id="carry-modal-title">Move Unfinished Tasks to Selected Date</h2>
+          <button type="button" class="btn btn-icon modal-close" data-close-modal="carry-modal" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body stack-md">
+          <p class="muted">Select unfinished tasks from earlier dates to carry forward:</p>
+          <div id="carry-list" class="carry-list"></div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-ghost modal-close" data-close-modal="carry-modal">Cancel</button>
+            <button type="button" id="carry-move-selected-btn" class="btn btn-secondary">Move Selected</button>
+            <button type="button" id="carry-move-all-btn" class="btn btn-primary">Move All</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  </div>
+  <!-- APP_ROOT_END -->
+
+  <script src="/db.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
