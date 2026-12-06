@@ -1,12 +1,9 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { getUpdateBundle, buildOfflineHtml, buildStampedServiceWorker } = require('./build-offline');
+const { getUpdateBundle, buildOfflineHtml, buildStampedServiceWorker } = require('../build-offline');
 
-const ROOT_DIR = __dirname;
-const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
-const DATA_DIR = path.join(ROOT_DIR, 'data');
-const BACKUP_FILE = path.join(DATA_DIR, 'tasks-backup.json');
+const ROOT_DIR = path.resolve(__dirname, '..');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -56,16 +53,6 @@ function readRequestBody(req, maxBytes = 10 * 1024 * 1024) {
     req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
     req.on('error', reject);
   });
-}
-
-function resolveStaticPath(urlPath) {
-  const cleanPath = urlPath === '/' ? '/index.html' : urlPath;
-  const normalized = path.normalize(cleanPath).replace(/^(\.\.[/\\])+/, '');
-  const candidate = path.join(PUBLIC_DIR, normalized);
-  if (!candidate.startsWith(PUBLIC_DIR)) {
-    return null;
-  }
-  return candidate;
 }
 
 function createServer(rootDir = ROOT_DIR) {

@@ -1,0 +1,5 @@
+scripts/
+Start-Host.bat
+tests/
+data/
+.git/

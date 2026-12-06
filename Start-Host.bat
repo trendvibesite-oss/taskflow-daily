@@ -10,5 +10,5 @@ echo Keep this window open while installing or updating your offline app.
 echo Once installed/downloaded, your offline app works WITHOUT this server!
 echo.
 start "" "http://localhost:4173"
-node server.js
+node scripts/local-host.js
 pause

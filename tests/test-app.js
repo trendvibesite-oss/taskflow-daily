@@ -4,7 +4,7 @@ const http = require('http');
 const os = require('os');
 const path = require('path');
 
-const { createServer } = require('../server');
+const { createServer } = require('../scripts/local-host');
 const { getUpdateBundle, buildOfflineHtml, buildVercelSite, extractAppRootHtml } = require('../build-offline');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -161,7 +161,9 @@ async function runTests() {
     }
 
     console.log('4. Testing Vercel static build output...');
+    assert.ok(!fs.existsSync(path.join(ROOT_DIR, 'server.js')), 'Root server.js must not exist (triggers Vercel Node entrypoint auto-detection)');
     const vercelConfig = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'vercel.json'), 'utf8'));
+    assert.strictEqual(vercelConfig.framework, null);
     assert.strictEqual(vercelConfig.outputDirectory, 'dist');
     const vercelOut = path.join(tmpRoot, 'dist');
     const built = buildVercelSite(tmpRoot, vercelOut);
